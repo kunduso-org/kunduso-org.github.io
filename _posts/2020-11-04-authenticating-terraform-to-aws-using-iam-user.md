@@ -1,34 +1,48 @@
 ---
 title: "Authenticating Terraform to AWS using IAM user"
-date: 2020-11-04 17:09:38 +0000
-categories: []
-tags: []
+date: 2020-11-04 11:09:38 +0000
+categories:
+  - "AWS"
+  - "Terraform"
+tags:
+  - "authenticating aws with terraform"
+  - "aws iam"
+  - "Terraform"
+image: /assets/images/2020/11/terraform-aws-image1.png
 ---
 
-<span style="font-size: 18px"><span style="font-family: calibri"><span style="color: #000000">In my previous note, I mentioned the <a href="http://skundunotes.com/2020/11/03/authenticating-terraform-to-azure-using-service-principal/" target="_blank" rel="noopener">steps to authenticate Azure</a>. In this note, I'll list the steps to authenticate to AWS. The approach will be pretty similar -we create an IAM user with appropriate policies, create/update terraform configuration files, and run the configuration files.</span></span></span>
+In my previous note, I mentioned the [steps to authenticate Azure](/2020/11/03/authenticating-terraform-to-azure-using-service-principal/). In this note, I'll list the steps to authenticate to AWS. The approach will be pretty similar -we create an IAM user with appropriate policies, create/update terraform configuration files, and run the configuration files.
+
 <!--more-->
-<span style="font-size: 18px"><span style="font-family: calibri"><span style="color: #000000"><strong>Step 1: Create an IAM user</strong>
-<span style="font-size: 18px"><span style="font-family: calibri"><span style="color: #000000">To work with resources in AWS, we need appropriate access -read/modify. In this case, we need an IAM user with programmatic access permission (full access) to Amazon S3. Please attach the appropriate policy (AmazonS3FullAccess) and store the Access key ID and Secret Access key securely. We need those in the next step.</span></span></span></span></span></span>
 
-<img class="alignnone size-full wp-image-941" src="https://skundunotes.com/wp-content/uploads/2020/11/terraform-aws-image2.png" alt="Terraform-AWS-Image2" width="926" height="243" />
+### Step 1: Create an IAM user
 
-<span style="font-size: 18px"><span style="font-family: calibri"><span style="color: #000000"><strong>Step 2: Update terraform configuration files</strong>
-<span style="font-size: 18px"><span style="font-family: calibri"><span style="color: #000000">I followed the instructions <a href="https://registry.terraform.io/providers/hashicorp/aws/latest/docs" target="_blank" rel="noopener">here</a> to create the AWS provider usage, authentication, and the instructions to create an Amazon S3 bucket were <a href="https://registry.terraform.io/providers/hashicorp/aws/latest/docs/resources/s3_bucket" target="_blank" rel="noopener">provided here</a>. As stated in my previous note, the secured credentials (access_key and secret_key) are stored in a .tfvars file. This .tfvars file should not be added to the repository (update .gitignore accordingly).</span></span></span></span></span></span>
-https://gist.github.com/kunduso/91c4a8eb850e9ba9d4e63263f5e51511
-https://gist.github.com/kunduso/7416b5da596e93d567fc637c60e5b6a5
-<span style="font-size: 18px"><span style="font-family: calibri"><span style="color: #000000"><strong>Step 3: Execute terraform trial commands (init -&gt; plan -&gt; apply)</strong>
-</span></span></span>
+To work with resources in AWS, we need appropriate access -read/modify. In this case, we need an IAM user with programmatic access permission (full access) to Amazon S3. Please attach the appropriate policy (AmazonS3FullAccess) and store the Access key ID and Secret Access key securely. We need those in the next step.
 
-<span style="font-size: 18px"><span style="font-family: calibri"><span style="color: #000000"><span style="font-size: 18px"><span style="font-family: calibri"><span style="color: #000000"><img class="alignnone size-full wp-image-943" src="https://skundunotes.com/wp-content/uploads/2020/11/terraform-aws-image4.png" alt="Terraform-AWS-Image4" width="557" height="125" /></span></span></span></span></span></span>
+![Terraform-AWS-Image2](/assets/images/2020/11/terraform-aws-image2.png){: width="926" }
 
-<span style="font-size: 18px"><span style="font-family: calibri"><span style="color: #000000"><span style="font-size: 18px"><span style="font-family: calibri"><span style="color: #000000">After <code>terraform apply</code> I was able to verify that an Amazon S3 bucket was created under my AWS profile using Terraform configuration files.
-<img class="alignnone size-full wp-image-942" src="https://skundunotes.com/wp-content/uploads/2020/11/terraform-aws-image3.png" alt="Terraform-AWS-Image3" width="1056" height="339" />
-</span></span></span></span></span></span>
+### Step 2: Update terraform configuration files
 
-<span style="font-size: 18px"><span style="font-family: calibri"><span style="color: #000000"><strong>Conclusion:</strong>
-<span style="font-size: 18px"><span style="font-family: calibri"><span style="color: #000000">The purpose of this note was to authenticate Terraform, and we saw that with the creation of the bucket in Amazon S3.
-</span></span></span></span></span></span>
+I followed the instructions [here](https://registry.terraform.io/providers/hashicorp/aws/latest/docs) to create the AWS provider usage, authentication, and the instructions to create an Amazon S3 bucket were [provided here](https://registry.terraform.io/providers/hashicorp/aws/latest/docs/resources/s3_bucket). As stated in my previous note, the secured credentials (access\_key and secret\_key) are stored in a .tfvars file. This .tfvars file should not be added to the repository (update .gitignore accordingly).
 
-<span style="font-size: 18px"><span style="font-family: calibri"><span style="color: #000000"><span style="font-size: 18px"><span style="font-family: calibri"><span style="color: #000000"><span style="font-size: 18px"><span style="font-family: calibri"><span style="color: #000000"><strong>Other ideas to explore:</strong>
-<span style="font-size: 18px"><span style="font-family: calibri"><span style="color: #000000">Is this the best method to authenticate Terraform?
-<span style="font-size: 18px"><span style="font-family: calibri"><span style="color: #000000">How to provision an EC2 instance in AWS using Terraform?</span></span></span></span></span></span></span></span></span></span></span></span></span></span></span>
+<script src="https://gist.github.com/kunduso/91c4a8eb850e9ba9d4e63263f5e51511.js"></script>
+
+<script src="https://gist.github.com/kunduso/7416b5da596e93d567fc637c60e5b6a5.js"></script>
+
+### Step 3: Execute terraform trial commands (init -> plan -> apply)
+
+![Terraform-AWS-Image4](/assets/images/2020/11/terraform-aws-image4.png){: width="557" }
+
+After `terraform apply` I was able to verify that an Amazon S3 bucket was created under my AWS profile using Terraform configuration files.
+
+![Terraform-AWS-Image3](/assets/images/2020/11/terraform-aws-image3.png){: width="1056" }
+
+## Conclusion
+
+The purpose of this note was to authenticate Terraform, and we saw that with the creation of the bucket in Amazon S3.
+
+## Other ideas to explore
+
+Is this the best method to authenticate Terraform?
+
+How to provision an EC2 instance in AWS using Terraform?
