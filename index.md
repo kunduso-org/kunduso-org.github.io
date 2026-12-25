@@ -3,7 +3,7 @@ layout: default
 title: Home
 ---
 
-## Welcome to Kunduso Notes
+## Welcome to Skundu Notes
 
 <img src="assets/images/profile.png" alt="Sourav Kundu - DevOps Consultant at AWS and HashiCorp Ambassador" width="200" align="right" style="border-radius: 50%; margin-left: 20px;">
 
@@ -76,8 +76,10 @@ Are you on LinkedIn? Let's connect. Please **[click here](https://www.linkedin.c
 
 ## Latest Posts
 
+<ul class="post-list">
 {% for post in site.posts limit:10 %}
-- [{{ post.title }}]({{ post.url }}) - {{ post.date | date: "%B %d, %Y" }}
+{% include post-card.html post=post %}
 {% endfor %}
+</ul>
 
 [View all posts →](/posts/)
