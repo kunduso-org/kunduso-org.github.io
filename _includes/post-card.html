@@ -1,0 +1,11 @@
+<li class="post-item post-card">
+    <h3 class="card-title"><a href="{{ include.post.url }}">{{ include.post.title }}</a></h3>
+    <div class="post-meta">{{ include.post.date | date: "%B %d, %Y" }}</div>
+    {% if include.post.image %}
+    <a href="{{ include.post.url }}" class="card-image-link">
+        <img src="{{ include.post.image }}" alt="{{ include.post.title }}" class="card-image">
+    </a>
+    {% endif %}
+    <p class="card-excerpt">{{ include.post.excerpt | strip_html | truncatewords: 50 }}</p>
+    <a href="{{ include.post.url }}" class="continue-reading">Continue reading &rarr;</a>
+</li>

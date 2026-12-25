@@ -1,0 +1,38 @@
+<aside class="sidebar">
+    <div class="widget">
+        <h3 class="widget-title">Search here</h3>
+        <input type="text" id="search-box" class="search-box" placeholder="Search posts..." onkeyup="searchPosts()">
+        <p class="widget-hint"><a href="/posts/">Browse all posts &rarr;</a></p>
+    </div>
+
+    <div class="widget">
+        <h3 class="widget-title">Recent Posts</h3>
+        <ul class="recent-posts">
+            {% for post in site.posts limit:20 %}
+            <li><a href="{{ post.url }}">{{ post.title }}</a></li>
+            {% endfor %}
+        </ul>
+    </div>
+
+    <div class="widget">
+        <h3 class="widget-title">Tags</h3>
+        <div class="tag-cloud">
+            {%- comment -%} Build "NNNNname" entries (count padded by +1000 => 4 digits) so a string sort orders by count. {%- endcomment -%}
+            {% assign entries = "" %}
+            {% for tag in site.tags %}
+                {% assign c = tag[1].size | plus: 1000 %}
+                {% assign entries = entries | append: c | append: tag[0] | append: "||" %}
+            {% endfor %}
+            {% assign ranked = entries | split: "||" | sort | reverse %}
+            {% for e in ranked limit:30 %}
+                {% assign count = e | slice: 0, 4 | minus: 1000 %}
+                {% assign name = e | slice: 4, 200 %}
+                {% if count >= 15 %}{% assign cls = "tc-xl" %}
+                {% elsif count >= 8 %}{% assign cls = "tc-l" %}
+                {% elsif count >= 4 %}{% assign cls = "tc-m" %}
+                {% else %}{% assign cls = "tc-s" %}{% endif %}
+                <a href="/tags/#{{ name | slugify }}" class="tag {{ cls }}">{{ name }}</a>
+            {% endfor %}
+        </div>
+    </div>
+</aside>
