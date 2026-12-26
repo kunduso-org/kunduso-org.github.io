@@ -8,6 +8,13 @@ layout: default
         <div class="post-meta" style="font-size: 1.05em; color: #666;">
             <time datetime="{{ page.date | date_to_xmlschema }}">{{ page.date | date: "%B %d, %Y" }}</time>
             {% if site.author.name %} &middot; by {{ site.author.name }}{% endif %}
+            {% if page.last_modified_at %}
+                {% assign _mod = page.last_modified_at | date: "%s" | plus: 0 %}
+                {% assign _pub = page.date | date: "%s" | plus: 0 %}
+                {% if _mod > _pub %}
+                <div class="last-updated" style="font-size: 0.9em; color: #888; margin-top: 5px;">Last updated: <time datetime="{{ page.last_modified_at | date_to_xmlschema }}">{{ page.last_modified_at | date: "%B %d, %Y" }}</time></div>
+                {% endif %}
+            {% endif %}
         </div>
         {% if page.tags and page.tags.size > 0 %}
         <div class="tags">
