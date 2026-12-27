@@ -21,26 +21,32 @@ I discuss the technical aspects of mastering DevOps principles via the **100+ po
 ### 🎓 Certifications & Badges
 
 <div align="center">
-  <img src="https://images.credly.com/images/1be1a923-f5bb-4001-94bf-468015bf1320/blob" alt="Certification Badge" width="80" style="margin: 3px;">
-  <img src="https://images.credly.com/images/b9feab85-1a43-4f6c-99a5-631b88d5461b/image.png" alt="Certification Badge" width="80" style="margin: 3px;">
-  <img src="https://images.credly.com/images/bd31ef42-d460-493e-8503-39592aaf0458/image.png" alt="Certification Badge" width="80" style="margin: 3px;">
-  <img src="https://images.credly.com/images/0e284c3f-5164-4b21-8660-0d84737941bc/image.png" alt="Certification Badge" width="80" style="margin: 3px;">
-  <img src="https://images.credly.com/images/00634f82-b07f-4bbd-a6bb-53de397fc3a6/image.png" alt="Certification Badge" width="80" style="margin: 3px;">
-  <img src="https://images.credly.com/images/4d4693bb-530e-4bca-9327-de07f3aa2348/image.png" alt="Certification Badge" width="80" style="margin: 3px;">
-  <img src="https://images.credly.com/images/834f2c8d-2d2c-4ce7-9580-02a351c31626/image.png" alt="Certification Badge" width="80" style="margin: 3px;">
-  <img src="https://images.credly.com/images/8fd13e7e-531d-4c17-87fc-8a93fa1eebdf/image.png" alt="Certification Badge" width="80" style="margin: 3px;">
-  <img src="https://images.credly.com/images/ed4be915-68f8-428a-b332-40ded9084ee5/blob" alt="Certification Badge" width="80" style="margin: 3px;">
-  <img src="https://images.credly.com/images/fd1bf1cf-dc60-4868-b3a3-9b93e8af763c/image.png" alt="Certification Badge" width="80" style="margin: 3px;">
-  <img src="https://images.credly.com/images/024d0122-724d-4c5a-bd83-cfe3c4b7a073/image.png" alt="Certification Badge" width="80" style="margin: 3px;">
-  <img src="https://images.credly.com/images/692826e2-8c24-4967-8373-fa75319eaed8/image.png" alt="Certification Badge" width="80" style="margin: 3px;">
-  <img src="https://images.credly.com/images/f5b76188-fc92-4176-b63c-ea36929dd062/image.png" alt="Certification Badge" width="80" style="margin: 3px;">
-  <img src="https://images.credly.com/images/89efc3e7-842b-4790-b09b-9ea5efc71ec3/image.png" alt="Certification Badge" width="80" style="margin: 3px;">
-  <img src="https://images.credly.com/images/1dc3a4b2-95e0-4a24-9030-1c1bf7274f02/Cloud_Skills_Champion_Badge.png" alt="Certification Badge" width="80" style="margin: 3px;">
-  <img src="https://images.credly.com/images/be8fcaeb-c769-4858-b567-ffaaa73ce8cf/image.png" alt="Certification Badge" width="80" style="margin: 3px;">
-  <img src="https://images.credly.com/images/63316b60-f62d-4e51-aacc-c23cb850089c/azure-developer-associate-600x600.png" alt="Certification Badge" width="80" style="margin: 3px;">
-  <img src="https://images.credly.com/images/336eebfc-0ac3-4553-9a67-b402f491f185/azure-administrator-associate-600x600.png" alt="Certification Badge" width="80" style="margin: 3px;">
-  <img src="https://images.credly.com/images/c3ab66f8-5d59-4afa-a6c2-0ba30a1989ca/CERT-Expert-DevOps-Engineer-600x600.png" alt="Certification Badge" width="80" style="margin: 3px;">
-  <img src="https://images.credly.com/images/99289602-861e-4929-8277-773e63a2fa6f/image.png" alt="Certification Badge" width="80" style="margin: 3px;">
+  <img src="/assets/images/badges/aws-certified-devops-engineer-professional.png" alt="AWS Certified DevOps Engineer – Professional" title="AWS Certified DevOps Engineer – Professional" width="80" style="margin: 3px;">
+  <img src="/assets/images/badges/aws-certified-cloudops-engineer-associate.png" alt="AWS Certified CloudOps Engineer – Associate" title="AWS Certified CloudOps Engineer – Associate" width="80" style="margin: 3px;">
+  <img src="/assets/images/badges/aws-certified-developer-associate.png" alt="AWS Certified Developer – Associate" title="AWS Certified Developer – Associate" width="80" style="margin: 3px;">
+  <img src="/assets/images/badges/aws-certified-solutions-architect-associate.png" alt="AWS Certified Solutions Architect – Associate" title="AWS Certified Solutions Architect – Associate" width="80" style="margin: 3px;">
+  <img src="/assets/images/badges/aws-certified-ai-practitioner.png" alt="AWS Certified AI Practitioner" title="AWS Certified AI Practitioner" width="80" style="margin: 3px;">
+  <img src="/assets/images/badges/aws-certified-ai-practitioner-early-adopter.png" alt="AWS Certified AI Practitioner Early Adopter" title="AWS Certified AI Practitioner Early Adopter" width="80" style="margin: 3px;">
+  <img src="/assets/images/badges/aws-certified-cloud-practitioner.png" alt="AWS Certified Cloud Practitioner" title="AWS Certified Cloud Practitioner" width="80" style="margin: 3px;">
+  <img src="/assets/images/badges/aws-partner-technical-accredited-training-badge.png" alt="AWS Partner: Technical Accredited - Training Badge" title="AWS Partner: Technical Accredited - Training Badge" width="80" style="margin: 3px;">
+  <img src="/assets/images/badges/aws-ai-foundational-l100-accreditation.png" alt="AWS AI Foundational (L100) Accreditation" title="AWS AI Foundational (L100) Accreditation" width="80" style="margin: 3px;">
+  <img src="/assets/images/badges/aws-ai-driven-development-lifecycle-ai-dlc-ambassador-foundational-l10.png" alt="AWS AI-Driven Development Lifecycle (AI-DLC) Ambassador Foundational (L100)" title="AWS AI-Driven Development Lifecycle (AI-DLC) Ambassador Foundational (L100)" width="80" style="margin: 3px;">
+  <img src="/assets/images/badges/aws-knowledge-ai-driven-development-lifecycle-foundations-training-bad.png" alt="AWS Knowledge: AI Driven Development Lifecycle Foundations – Training Badge" title="AWS Knowledge: AI Driven Development Lifecycle Foundations – Training Badge" width="80" style="margin: 3px;">
+  <img src="/assets/images/badges/aws-knowledge-amazon-eks-training-badge.png" alt="AWS Knowledge: Amazon EKS - Training Badge" title="AWS Knowledge: Amazon EKS - Training Badge" width="80" style="margin: 3px;">
+  <img src="/assets/images/badges/aws-knowledge-amazon-q-developer-fundamentals-training-badge.png" alt="AWS Knowledge: Amazon Q Developer Fundamentals - Training Badge" title="AWS Knowledge: Amazon Q Developer Fundamentals - Training Badge" width="80" style="margin: 3px;">
+  <img src="/assets/images/badges/hashicorp-ambassador-2025.png" alt="HashiCorp Ambassador 2025" title="HashiCorp Ambassador 2025" width="80" style="margin: 3px;">
+  <img src="/assets/images/badges/hashicorp-ambassador-2024.png" alt="HashiCorp Ambassador 2024" title="HashiCorp Ambassador 2024" width="80" style="margin: 3px;">
+  <img src="/assets/images/badges/hashicorp-ambassador-2023.png" alt="HashiCorp Ambassador 2023" title="HashiCorp Ambassador 2023" width="80" style="margin: 3px;">
+  <img src="/assets/images/badges/hashicorp-ambassador-2022.png" alt="HashiCorp Ambassador 2022" title="HashiCorp Ambassador 2022" width="80" style="margin: 3px;">
+  <img src="/assets/images/badges/hashicorp-certified-terraform-associate-003.png" alt="HashiCorp Certified: Terraform Associate (003)" title="HashiCorp Certified: Terraform Associate (003)" width="80" style="margin: 3px;">
+  <img src="/assets/images/badges/hashicorp-certified-vault-associate-002.png" alt="HashiCorp Certified: Vault Associate (002)" title="HashiCorp Certified: Vault Associate (002)" width="80" style="margin: 3px;">
+  <img src="/assets/images/badges/github-actions.png" alt="GitHub Actions" title="GitHub Actions" width="80" style="margin: 3px;">
+  <img src="/assets/images/badges/github-foundations.png" alt="GitHub Foundations" title="GitHub Foundations" width="80" style="margin: 3px;">
+  <img src="/assets/images/badges/microsoft-certified-devops-engineer-expert.png" alt="Microsoft Certified: DevOps Engineer Expert" title="Microsoft Certified: DevOps Engineer Expert" width="80" style="margin: 3px;">
+  <img src="/assets/images/badges/az-400-designing-and-implementing-microsoft-devops-solutions.png" alt="AZ-400: Designing and Implementing Microsoft DevOps Solutions" title="AZ-400: Designing and Implementing Microsoft DevOps Solutions" width="80" style="margin: 3px;">
+  <img src="/assets/images/badges/microsoft-certified-azure-administrator-associate.png" alt="Microsoft Certified: Azure Administrator Associate" title="Microsoft Certified: Azure Administrator Associate" width="80" style="margin: 3px;">
+  <img src="/assets/images/badges/microsoft-certified-azure-developer-associate.png" alt="Microsoft Certified: Azure Developer Associate" title="Microsoft Certified: Azure Developer Associate" width="80" style="margin: 3px;">
+  <img src="/assets/images/badges/microsoft-certified-azure-fundamentals.png" alt="Microsoft Certified: Azure Fundamentals" title="Microsoft Certified: Azure Fundamentals" width="80" style="margin: 3px;">
 </div>
 
 *[View complete certification portfolio →](https://credly.com/users/kunduso/badges)*
