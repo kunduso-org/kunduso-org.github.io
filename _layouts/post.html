@@ -4,19 +4,31 @@ layout: default
 
 <article>
     <header style="margin-bottom: 30px; padding-bottom: 20px; border-bottom: 2px solid #0066cc;">
-        <h1 style="font-size: 2.5em; color: #0066cc; margin-bottom: 15px; line-height: 1.2;">{{ page.title }}</h1>
-        <div class="post-meta" style="font-size: 1.1em; color: #666;">
+        <h1 style="font-size: 2.3em; color: #0066cc; margin: 0 0 15px; line-height: 1.2;">{{ page.title }}</h1>
+        <div class="post-meta" style="font-size: 1.05em; color: #666;">
             <time datetime="{{ page.date | date_to_xmlschema }}">{{ page.date | date: "%B %d, %Y" }}</time>
-            {% if page.tags and page.tags.size > 0 %}
-            <div class="tags" style="margin-top: 15px;">
-                {% for tag in page.tags %}
-                    <a href="/tags/#{{ tag | slugify }}" class="tag">{{ tag }}</a>
-                {% endfor %}
-            </div>
+            {% if site.author.name %} &middot; by {{ site.author.name }}{% endif %}
+            {% if page.last_modified_at %}
+                {% assign _mod = page.last_modified_at | date: "%s" | plus: 0 %}
+                {% assign _pub = page.date | date: "%s" | plus: 0 %}
+                {% if _mod > _pub %}
+                <div class="last-updated" style="font-size: 0.9em; color: #888; margin-top: 5px;">Last updated: <time datetime="{{ page.last_modified_at | date_to_xmlschema }}">{{ page.last_modified_at | date: "%B %d, %Y" }}</time></div>
+                {% endif %}
             {% endif %}
         </div>
+        {% if page.tags and page.tags.size > 0 %}
+        <div class="tags">
+            {% for tag in page.tags %}
+                <a href="/tags/#{{ tag | slugify }}" class="tag">{{ tag }}</a>
+            {% endfor %}
+        </div>
+        {% endif %}
     </header>
-    
+
+    {% if page.image %}
+    <img src="{{ page.image }}" alt="{{ page.title }}" class="feature-image" style="width: 100%; margin-bottom: 30px; border-radius: 4px;">
+    {% endif %}
+
     <div class="post-content" style="font-size: 1.1em; line-height: 1.7;">
         {{ content }}
     </div>

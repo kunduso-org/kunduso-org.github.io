@@ -1,4 +1,4 @@
-title: Kunduso Notes
+title: Skundu Notes
 description: Cloud, DevOps, and Technology Blog - AWS, Terraform, Azure DevOps, GitHub Actions, Docker, and Infrastructure as Code
 url: "https://kunduso-org.github.io"
 baseurl: ""
@@ -27,6 +27,16 @@ plugins:
 
 markdown: kramdown
 permalink: /:year/:month/:day/:title/
+excerpt_separator: "<!--more-->"
+timezone: "Etc/UTC"
+
+# Apply the post layout to all posts without editing post files
+defaults:
+  - scope:
+      path: ""
+      type: posts
+    values:
+      layout: post
 
 # Build settings
 exclude:
