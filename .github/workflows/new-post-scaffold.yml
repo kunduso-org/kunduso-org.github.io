@@ -1,0 +1,147 @@
+name: New post scaffold
+
+on:
+  issues:
+    types: [labeled]
+
+# Minimal permissions the job needs:
+#   contents       - create a branch and commit the scaffolded draft
+#   issues         - comment next steps on the issue
+#   pull-requests  - open the draft PR
+permissions:
+  contents: write
+  issues: write
+  pull-requests: write
+
+jobs:
+  scaffold:
+    # Act only when the applied label is new-post.
+    if: github.event.label.name == 'new-post'
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout main
+        uses: actions/checkout@v4
+        with:
+          ref: main
+
+      - name: Set up Python
+        uses: actions/setup-python@v5
+        with:
+          python-version: '3.11'
+
+      # Issue-form bodies render as "### <Label>" sections. Parse via env (never
+      # interpolate untrusted issue content directly into the shell).
+      - name: Parse issue form fields
+        id: parse
+        env:
+          ISSUE_BODY: ${{ github.event.issue.body }}
+        run: |
+          python3 - <<'PY'
+          import os, re
+
+          body = os.environ.get("ISSUE_BODY", "") or ""
+          sections, current, buf = {}, None, []
+          for line in body.splitlines():
+              m = re.match(r"^###\s+(.*)$", line)
+              if m:
+                  if current is not None:
+                      sections[current] = "\n".join(buf).strip()
+                  current, buf = m.group(1).strip(), []
+              else:
+                  buf.append(line)
+          if current is not None:
+              sections[current] = "\n".join(buf).strip()
+
+          def val(label):
+              v = sections.get(label, "").strip()
+              return "" if v == "_No response_" else v
+
+          with open(os.environ["GITHUB_OUTPUT"], "a") as fh:
+              fh.write(f"title={val('Working title')}\n")
+              fh.write(f"slug={val('Slug override (optional)')}\n")
+              fh.write(f"categories={val('Categories')}\n")
+              fh.write(f"tags={val('Tags')}\n")
+          PY
+
+      - name: Scaffold draft
+        id: scaffold
+        env:
+          TITLE: ${{ steps.parse.outputs.title }}
+          SLUG: ${{ steps.parse.outputs.slug }}
+          CATEGORIES: ${{ steps.parse.outputs.categories }}
+          TAGS: ${{ steps.parse.outputs.tags }}
+        run: |
+          python3 _scripts/scaffold_draft.py \
+            --title "$TITLE" \
+            --slug "$SLUG" \
+            --categories "$CATEGORIES" \
+            --tags "$TAGS" >> "$GITHUB_OUTPUT"
+
+      - name: Create branch and commit draft
+        env:
+          BRANCH: ${{ steps.scaffold.outputs.branch }}
+          ISSUE_NUMBER: ${{ github.event.issue.number }}
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git checkout -b "$BRANCH"
+          git add _drafts-source/
+          git commit -m "chore: scaffold draft ${BRANCH} (#${ISSUE_NUMBER})"
+          git push origin "$BRANCH"
+
+      # Build PR body and issue comment from env vars via Python so untrusted
+      # title/slug content is never evaluated by the shell.
+      - name: Compose PR body and comment
+        env:
+          TITLE: ${{ steps.parse.outputs.title }}
+          BRANCH: ${{ steps.scaffold.outputs.branch }}
+          NN: ${{ steps.scaffold.outputs.nn }}
+          ISSUE_NUMBER: ${{ github.event.issue.number }}
+        run: |
+          python3 - <<'PY'
+          import os
+
+          title = os.environ["TITLE"]
+          branch = os.environ["BRANCH"]
+          nn = os.environ["NN"]
+          issue = os.environ["ISSUE_NUMBER"]
+
+          next_steps = (
+              f"1. Add your prose to `_drafts-source/{branch}/blog.md` (keep the "
+              "`# <title>` H1).\n"
+              f"2. Add images in that folder named `{nn}-image-0.png` (feature) "
+              f"through `{nn}-image-k.png` (body), referenced by filename.\n"
+              "3. When the draft is complete, mark this PR **Ready for review** "
+              "to trigger the post generator."
+          )
+
+          pr_body = (
+              f"Scaffolded draft for **{title}**.\n\n"
+              f"Closes #{issue}\n\n"
+              f"## Next steps\n{next_steps}\n"
+          )
+          comment = (
+              f"Draft scaffolded on branch `{branch}` and a draft PR was opened.\n\n"
+              f"## Next steps\n{next_steps}\n"
+          )
+
+          with open("pr_body.md", "w", encoding="utf-8") as fh:
+              fh.write(pr_body)
+          with open("issue_comment.md", "w", encoding="utf-8") as fh:
+              fh.write(comment)
+          PY
+
+      - name: Open draft PR and comment on issue
+        env:
+          GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+          BRANCH: ${{ steps.scaffold.outputs.branch }}
+          TITLE: ${{ steps.parse.outputs.title }}
+          ISSUE_NUMBER: ${{ github.event.issue.number }}
+        run: |
+          gh pr create \
+            --draft \
+            --base main \
+            --head "$BRANCH" \
+            --title "[new-post] $TITLE" \
+            --body-file pr_body.md
+          gh issue comment "$ISSUE_NUMBER" --body-file issue_comment.md

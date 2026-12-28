@@ -1,0 +1,44 @@
+name: New blog post
+description: Start a new blog draft. Labeling this issue scaffolds a draft and opens a draft PR automatically.
+title: "[new-post] "
+labels:
+  - new-post
+body:
+  - type: markdown
+    attributes:
+      value: |
+        Fill in what automation can't derive. A draft skeleton
+        (`_drafts-source/<NN-slug>/blog.md`) and a draft pull request will be
+        created for you. You add the prose and images in that PR.
+  - type: input
+    id: title
+    attributes:
+      label: Working title
+      description: The post's H1 / working title. Used as the title source for the generator.
+      placeholder: Automate EKS upgrades with Terraform and GitHub Actions
+    validations:
+      required: true
+  - type: input
+    id: slug
+    attributes:
+      label: Slug override (optional)
+      description: Overrides the folder/branch slug. Leave blank to slugify the working title.
+      placeholder: automate-eks-upgrades
+    validations:
+      required: false
+  - type: input
+    id: categories
+    attributes:
+      label: Categories
+      description: Comma-separated categories.
+      placeholder: AWS, Kubernetes
+    validations:
+      required: false
+  - type: input
+    id: tags
+    attributes:
+      label: Tags
+      description: Comma-separated tags. The generator may suggest more later.
+      placeholder: Terraform, github-actions, EKS
+    validations:
+      required: false

@@ -45,3 +45,4 @@ exclude:
   - vendor/
   - .bundle/
   - wordpress-export.xml
+  - _drafts-source/
