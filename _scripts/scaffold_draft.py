@@ -137,8 +137,6 @@ def render_skeleton(title: str, nn: int, categories=None, tags=None,
         "",
         f"![feature image]({nn}-image-0.png)",
         "",
-        "<!--more-->",
-        "",
         (
             "Write the post body here. Colocate images in this folder named "
             f"`{nn}-image-0.png` (feature) through `{nn}-image-k.png` (body), "
