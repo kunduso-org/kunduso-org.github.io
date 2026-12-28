@@ -1,0 +1,169 @@
+name: Draft to post
+
+on:
+  pull_request:
+    types: [opened, synchronize, reopened, ready_for_review]
+    paths:
+      - '_drafts-source/**'
+
+# Minimal permissions the job needs:
+#   contents       - commit the generated post/assets back onto the PR branch
+#   pull-requests  - comment readiness/summary on the PR
+permissions:
+  contents: write
+  pull-requests: write
+
+jobs:
+  generate:
+    # Gate A - draft state: a draft PR is the author still working, so exit
+    # quietly (job skipped, run green, no comment). The draft -> ready flip is
+    # the "done" signal. Drafts are authored in-repo, so only same-repo PRs run
+    # (a fork head cannot be pushed to with GITHUB_TOKEN).
+    if: >-
+      github.event.pull_request.draft == false &&
+      github.event.pull_request.head.repo.full_name == github.repository
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout PR head branch
+        uses: actions/checkout@v4
+        with:
+          ref: ${{ github.event.pull_request.head.ref }}
+          fetch-depth: 0
+
+      - name: Set up Python
+        uses: actions/setup-python@v5
+        with:
+          python-version: '3.11'
+
+      # Identify the changed _drafts-source/<folder>/ in this PR. A single draft
+      # per PR is supported to start; more than one is reported and skipped.
+      - name: Identify changed draft folder
+        id: folders
+        env:
+          BASE_SHA: ${{ github.event.pull_request.base.sha }}
+          HEAD_SHA: ${{ github.event.pull_request.head.sha }}
+        run: |
+          python3 - <<'PY'
+          import os, subprocess
+
+          base = os.environ["BASE_SHA"]
+          head = os.environ["HEAD_SHA"]
+          out = subprocess.run(
+              ["git", "diff", "--name-only", base, head, "--", "_drafts-source/"],
+              capture_output=True, text=True, check=True,
+          ).stdout
+
+          folders = []
+          for line in out.splitlines():
+              parts = line.split("/")
+              if len(parts) >= 2 and parts[0] == "_drafts-source" and parts[1]:
+                  folder = f"_drafts-source/{parts[1]}"
+                  if folder not in folders and os.path.isdir(folder):
+                      folders.append(folder)
+
+          with open(os.environ["GITHUB_OUTPUT"], "a") as fh:
+              fh.write(f"count={len(folders)}\n")
+              fh.write(f"folder={folders[0] if folders else ''}\n")
+          PY
+
+      # More than one draft folder in a single PR is not supported yet: comment
+      # and exit green without generating.
+      - name: Comment on multiple drafts
+        if: steps.folders.outputs.count != '1'
+        env:
+          GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+          PR_NUMBER: ${{ github.event.pull_request.number }}
+          COUNT: ${{ steps.folders.outputs.count }}
+        run: |
+          if [ "$COUNT" -gt 1 ]; then
+            gh pr comment "$PR_NUMBER" --body \
+              "Multiple draft folders changed in this PR. Generating more than one draft per PR isn't supported yet — please split them into separate PRs."
+          fi
+
+      # Readiness + generation. The script gates on readiness itself: when the
+      # draft isn't ready it writes no post and returns {ready:false,missing:[]}.
+      - name: Generate post
+        id: generate
+        if: steps.folders.outputs.count == '1'
+        env:
+          FOLDER: ${{ steps.folders.outputs.folder }}
+        run: |
+          python3 _scripts/generate_post.py "$FOLDER" > result.json
+          cat result.json
+
+      # Branch on the structured result: compose either a "not ready" comment
+      # naming what's missing, or a success summary. Done in Python so draft
+      # content is never evaluated by the shell.
+      - name: Interpret result
+        id: decide
+        if: steps.folders.outputs.count == '1'
+        run: |
+          python3 - <<'PY'
+          import json, os
+
+          with open("result.json", encoding="utf-8") as fh:
+              result = json.load(fh)
+
+          ready = bool(result.get("ready"))
+          outputs = {"ready": str(ready).lower()}
+
+          if not ready:
+              missing = result.get("missing", [])
+              bullets = "\n".join(f"- {m}" for m in missing)
+              comment = (
+                  "**Draft not ready.** Add the following, then push again:\n\n"
+                  f"{bullets}\n"
+              )
+              with open("comment.md", "w", encoding="utf-8") as fh:
+                  fh.write(comment)
+          else:
+              outputs["action"] = result.get("action", "")
+              outputs["url"] = result.get("url", "")
+              tags = ", ".join(result.get("tags", []))
+              verb = "Updated" if result.get("action") == "update" else "Published"
+              comment = (
+                  f"**{verb} post.**\n\n"
+                  f"- URL: `{result.get('url', '')}`\n"
+                  f"- File: `{result.get('post_path', '')}`\n"
+                  f"- Tags: {tags}\n"
+              )
+              with open("comment.md", "w", encoding="utf-8") as fh:
+                  fh.write(comment)
+
+          with open(os.environ["GITHUB_OUTPUT"], "a") as fh:
+              for key, value in outputs.items():
+                  fh.write(f"{key}={value}\n")
+          PY
+
+      # Not ready: post the comment and exit green (no generation, no commit).
+      - name: Comment draft not ready
+        if: steps.folders.outputs.count == '1' && steps.decide.outputs.ready == 'false'
+        env:
+          GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+          PR_NUMBER: ${{ github.event.pull_request.number }}
+        run: gh pr comment "$PR_NUMBER" --body-file comment.md
+
+      # Ready: commit the generated post + assets back onto the PR branch.
+      # GITHUB_TOKEN pushes do not re-trigger workflows, so there is no loop.
+      - name: Commit and push generated post
+        if: steps.folders.outputs.count == '1' && steps.decide.outputs.ready == 'true'
+        env:
+          HEAD_REF: ${{ github.event.pull_request.head.ref }}
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add _posts/ assets/
+          if git diff --cached --quiet; then
+            echo "No generated changes to commit."
+          else
+            git commit -m "chore: generate post from draft ${{ steps.folders.outputs.folder }}"
+            git push origin "HEAD:${HEAD_REF}"
+          fi
+
+      # Ready: post the summary comment (new vs updated, URL, tags).
+      - name: Comment generation summary
+        if: steps.folders.outputs.count == '1' && steps.decide.outputs.ready == 'true'
+        env:
+          GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+          PR_NUMBER: ${{ github.event.pull_request.number }}
+        run: gh pr comment "$PR_NUMBER" --body-file comment.md
