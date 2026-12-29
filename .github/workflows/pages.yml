@@ -3,6 +3,18 @@ name: Build and Deploy to GitHub Pages
 on:
   push:
     branches: [ main ]
+    # Skip deploys for changes that don't alter the rendered site.
+    # pages.yml itself is deliberately NOT listed, so edits to the deploy
+    # workflow still trigger a build. Fail-safe: anything not listed deploys.
+    paths-ignore:
+      - '.github/ISSUE_TEMPLATE/**'
+      - '.github/workflows/new-post-scaffold.yml'
+      - '.github/workflows/draft-to-post.yml'
+      - '_scripts/**'
+      - '_drafts-source/**'
+      - 'README.md'
+      - '.gitignore'
+      - 'LICENSE'
   workflow_dispatch:
 
 permissions:
