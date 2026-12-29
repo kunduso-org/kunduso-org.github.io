@@ -14,6 +14,8 @@ github_url: https://github.com/kunduso
 linkedin_url: https://www.linkedin.com/in/kunduso/
 twitter_url: https://twitter.com/isouravkundu
 credly_url: https://credly.com/users/kunduso/badges
+# Cloudflare Web Analytics (public token; empty disables the beacon)
+cloudflare_analytics_token: ""
 
 # SEO settings
 twitter:
