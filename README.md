@@ -22,7 +22,7 @@
 - [🏗️ Project Structure](#-project-structure)
 - [🤝 Connect & Follow](#-connect--follow)
 - [🤝 Contributing](#-contributing)
-- [🛠️ Technology Stack](#️-technology-stack)
+- [🧰 Technology Stack](#-technology-stack)
 - [📄 License](#-license)
 - [📈 Project Health](#-project-health)
 
@@ -37,7 +37,7 @@ This blog bridges the gap between basic tutorials and comprehensive courses, off
 - **🔄 Azure DevOps** - CI/CD pipelines and workflow automation
 - **⚡ GitHub Actions** - Automation and continuous integration
 - **🐳 Docker** - Containerization and deployment strategies
-- **🛠️ PowerShell** - Automation scripting and cloud management
+- **🧰 PowerShell** - Automation scripting and cloud management
 
 ## 👤 About the Author
 
@@ -102,7 +102,7 @@ This blog bridges the gap between basic tutorials and comprehensive courses, off
 | **🔄 Azure DevOps** | CI/CD pipelines and workflow automation | Build pipelines, release management, work items |
 | **⚡ GitHub Actions** | Automation and continuous integration | Workflows, secrets management, deployment automation |
 | **🐳 Docker** | Containerization and deployment strategies | Image building, registry management, orchestration |
-| **🛠️ PowerShell** | Automation scripting and cloud management | Azure CLI, AWS CLI, automation scripts |
+| **🧰 PowerShell** | Automation scripting and cloud management | Azure CLI, AWS CLI, automation scripts |
 
 ## 💡 Why This Blog?
 
@@ -383,7 +383,7 @@ We welcome contributions to improve the blog, fix issues, or suggest new content
 - **Performance**: Optimize images and minimize external dependencies
 - **Accessibility**: Use semantic HTML and proper alt text for images
 
-## 🛠️ Technology Stack
+## 🧰 Technology Stack
 
 ### Core Technologies
 
