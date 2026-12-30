@@ -3,7 +3,7 @@
 [![Build and Deploy to GitHub Pages](https://github.com/kunduso-org/kunduso-org.github.io/actions/workflows/pages.yml/badge.svg)](https://github.com/kunduso-org/kunduso-org.github.io/actions/workflows/pages.yml)
 [![GitHub Pages](https://img.shields.io/badge/GitHub%20Pages-Live-brightgreen)](https://kunduso-org.github.io)
 [![License: Unlicense](https://img.shields.io/badge/License-Unlicense-blue.svg)](#license)
-[![Jekyll](https://img.shields.io/badge/Jekyll-4.2.0-red)](https://jekyllrb.com/)
+[![Jekyll](https://img.shields.io/badge/Jekyll-4.2.2-red)](https://jekyllrb.com/)
 
 > **A comprehensive technical blog featuring 100+ practical articles on DevOps, cloud technologies, and infrastructure as code. Written by HashiCorp Ambassador Sourav Kundu.**
 
@@ -14,7 +14,7 @@
 ## 📑 Table of Contents
 
 - [🎯 What You'll Find Here](#-what-youll-find-here)
-- [👨‍💻 About the Author](#-about-the-author)
+- [👤 About the Author](#-about-the-author)
 - [🎯 Content Categories](#-content-categories)
 - [💡 Why This Blog?](#-why-this-blog)
 - [🚀 Getting Started](#-getting-started)
@@ -39,7 +39,7 @@ This blog bridges the gap between basic tutorials and comprehensive courses, off
 - **🐳 Docker** - Containerization and deployment strategies
 - **🛠️ PowerShell** - Automation scripting and cloud management
 
-## 👨‍💻 About the Author
+## 👤 About the Author
 
 <img src="assets/images/profile.png" alt="Sourav Kundu - HashiCorp Ambassador and DevOps Expert" width="200" align="right" style="border-radius: 50%;">
 
@@ -286,7 +286,7 @@ Main Jekyll configuration containing:
 
 #### `Gemfile`
 Ruby dependencies including:
-- **Jekyll 4.2.0** - Static site generator
+- **Jekyll 4.2.2** - Static site generator
 - **jekyll-feed** - RSS feed generation
 - **jekyll-sitemap** - XML sitemap creation
 - **jekyll-seo-tag** - SEO optimization
@@ -389,7 +389,7 @@ We welcome contributions to improve the blog, fix issues, or suggest new content
 
 | Technology | Version | Purpose |
 |------------|---------|---------|
-| **Jekyll** | 4.2.0 | Static site generator |
+| **Jekyll** | 4.2.2 | Static site generator |
 | **Ruby** | 2.7+ | Programming language for Jekyll |
 | **GitHub Pages** | Latest | Hosting platform |
 | **GitHub Actions** | Latest | CI/CD automation |
