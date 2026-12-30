@@ -76,7 +76,7 @@ The repository also contains an `output.tf` file that displays the values after 
 
 Here is a screenshot after a successful `terraform apply` step:
 
-![](/assets/images/2025/04/115-configure-dnssec-for-amazon-route-53-hosted-zone-using-terraform/115-image-6-1.png){: width="656" }
+![](/assets/images/2025/04/115-configure-dnssec-for-amazon-route-53-hosted-zone-using-terraform/115-image-6.png){: width="656" }
 
 The `ds_record` provides the `key_tag`, the `signing_algorithm`, the `digest_algorithm`, and finally, the `digest`.
 
@@ -114,7 +114,7 @@ We see these query returns because the PowerShell command was run before updatin
 
 Now that we know what to look for, I updated the DS Records at Squarespace.
 
-![](/assets/images/2025/04/115-configure-dnssec-for-amazon-route-53-hosted-zone-using-terraform/115-image-10-1.png){: width="656" }
+![](/assets/images/2025/04/115-configure-dnssec-for-amazon-route-53-hosted-zone-using-terraform/115-image-10.png){: width="656" }
 
 And execute the same PowerShell command:
 

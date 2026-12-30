@@ -5,7 +5,7 @@ categories:
   - "Terraform"
 tags:
   - "Terraform"
-image: /assets/images/2021/08/47-working-with-terraform-tags/47.image-1-1.png
+image: /assets/images/2021/08/47-working-with-terraform-tags/47.image-1.png
 ---
 
 A few months back, HashiCorp released a new feature in [Terraform provider version 3.38.0](https://registry.terraform.io/providers/hashicorp/aws/3.38.0) where they introduced default tags.

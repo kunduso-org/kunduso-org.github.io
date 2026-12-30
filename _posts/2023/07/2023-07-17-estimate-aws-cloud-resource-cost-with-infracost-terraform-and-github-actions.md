@@ -9,7 +9,7 @@ tags:
   - "GitHub Actions"
   - "Infracost"
   - "Terraform"
-image: /assets/images/2023/07/77-estimate-aws-cloud-resource-cost-with-infracost-terraform-and-github-actions/74-image1.png
+image: /assets/images/2023/07/77-estimate-aws-cloud-resource-cost-with-infracost-terraform-and-github-actions/77-image-1.png
 ---
 
 There are **two** broad aspects to running a successful business. These are (a) creating a product that generates revenue and (b) managing the product cost that is lower than the revenue. E.g., if the product generates $100 in revenue and costs $90, then the business can survive because it is generating a 10% profit margin. Predicting sales is like predicting the future -*no one knows with surety*. But compared to sales, cost (to a large extent) is relatively predictable.
@@ -52,15 +52,15 @@ The logic to generate the cost estimate is straightforward inside the YAML file.
 
 (a) generate a cost baseline from the base (main) branch,
 
-![77-image2](/assets/images/2023/07/77-estimate-aws-cloud-resource-cost-with-infracost-terraform-and-github-actions/77-image2-1.png){: width="801" }
+![77-image2](/assets/images/2023/07/77-estimate-aws-cloud-resource-cost-with-infracost-terraform-and-github-actions/77-image-2.png){: width="801" }
 
 (b) compare that against the cost estimate from the pull-request branch to generate the difference, and
 
-![77-image3](/assets/images/2023/07/77-estimate-aws-cloud-resource-cost-with-infracost-terraform-and-github-actions/77-image3-1.png){: width="777" }
+![77-image3](/assets/images/2023/07/77-estimate-aws-cloud-resource-cost-with-infracost-terraform-and-github-actions/77-image-3.png){: width="777" }
 
 (d) publish the result as a comment in the pull request.
 
-![77-image4](/assets/images/2023/07/77-estimate-aws-cloud-resource-cost-with-infracost-terraform-and-github-actions/77-image4.png){: width="1058" }
+![77-image4](/assets/images/2023/07/77-estimate-aws-cloud-resource-cost-with-infracost-terraform-and-github-actions/77-image-4.png){: width="1058" }
 
 Here is a link to a [pull request comment](https://github.com/kunduso/add-asg-elb-terraform/pull/13#issuecomment-1656329770) where you may review the cost estimate. As you can see, the comment is descriptive. This option covers 90% of the use cases, as per Ali (founder).
 
@@ -74,15 +74,15 @@ The workflow logic is as below:
 
 (a) generate a `TFPlan.json` file as an output of the `terraform plan` command,
 
-![77-image5](/assets/images/2023/07/77-estimate-aws-cloud-resource-cost-with-infracost-terraform-and-github-actions/77-image5.png){: width="949" }
+![77-image5](/assets/images/2023/07/77-estimate-aws-cloud-resource-cost-with-infracost-terraform-and-github-actions/77-image-5.png){: width="949" }
 
 (b) generate a cost estimate from the `TFPlan.json` file, and
 
-![77-image8](/assets/images/2023/07/77-estimate-aws-cloud-resource-cost-with-infracost-terraform-and-github-actions/77-image8.png){: width="771" }
+![77-image8](/assets/images/2023/07/77-estimate-aws-cloud-resource-cost-with-infracost-terraform-and-github-actions/77-image-7.png){: width="771" }
 
 (c) publish the result as a comment in the pull request.
 
-![77-image7](/assets/images/2023/07/77-estimate-aws-cloud-resource-cost-with-infracost-terraform-and-github-actions/77-image7.png){: width="825" }
+![77-image7](/assets/images/2023/07/77-estimate-aws-cloud-resource-cost-with-infracost-terraform-and-github-actions/77-image-6.png){: width="825" }
 
 Here is a link to a pull request comment ([Infracost-estimate](https://github.com/kunduso/add-aws-elb-ec2-private-subnet-terraform/pull/14#issuecomment-1659020772)) where you can review the Infracost-generated cost estimate from the TFPlan output file.
 

@@ -12,7 +12,7 @@ tags:
   - "azuredevops"
   - "Grafana Dashboard"
   - "Terraform"
-image: /assets/images/2022/12/68-create-an-amazon-managed-grafana-dashboard-using-terraform-and-azure-pipelines/68-image-1-6.png
+image: /assets/images/2022/12/68-create-an-amazon-managed-grafana-dashboard-using-terraform-and-azure-pipelines/68-image-1.png
 ---
 
 Recently I came across a use case where I was required to create **Grafana dashboards** using the **Terraform Grafana provider**. Although it did not sound too complex, it soon became once I started automating the process using Azure Pipelines. In this note, I documented the challenge and the solution.

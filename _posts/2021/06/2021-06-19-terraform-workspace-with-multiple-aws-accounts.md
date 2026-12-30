@@ -7,7 +7,7 @@ categories:
 tags:
   - "aws role"
   - "Terraform"
-image: /assets/images/2021/06/terraform-workspace-with-multiple-aws-accounts/43.-image-1-1.png
+image: /assets/images/2021/06/terraform-workspace-with-multiple-aws-accounts/43.-image-1.png
 ---
 
 My objective was to use Terraform to provision resources across environments in the AWS cloud infrastructure. Following a typical CI/CD model, my idea was to build once and deploy multiple. Since there was nothing to build in terraform, I wanted to apply the same terraform code across all environments. So I thought, let's run `terraform init` and `terraform validate` inside a CI build and package that into an artifact. The package would also contain the `.terraform` folder where versioned modules and provider plugins referenced by the terraform configuration are stored. By including the `.terraform` folder, I ensured that the configuration was the same across all environments. *There are pros and cons on whether to include that folder in the build artifact*. Then, on the CD side, I thought that I'd run `terraform plan` and `terraform apply` on the same package. If you want to read, I ideated on that approach in my [previous note](/2021/06/18/ci-cd-using-terraform-and-azure-pipelines-ideation/) and listed the limitation. The solution was to use **terraform workspace.**

@@ -7,7 +7,7 @@ tags:
   - "Terraform"
   - "Terraform Modules"
   - "Terraform Modules Best Practices"
-image: /assets/images/2025/07/117-17-key-considerations-before-designing-terraform-modules/117-image-0-1.png
+image: /assets/images/2025/07/117-17-key-considerations-before-designing-terraform-modules/117-image-0.png
 ---
 
 **Terraform modules** are reusable, self-contained units of infrastructure code that allow users to encapsulate and organize resources in an efficient and scalable process. By grouping related resources into a module, engineering teams enable project teams to manage complex infrastructure setups with ease. These modules can be shared and versioned, promoting consistency and reducing redundancy across different environments.

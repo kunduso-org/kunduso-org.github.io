@@ -10,7 +10,7 @@ tags:
   - "GitHub Actions"
   - "pipeline"
   - "Powershell"
-image: /assets/images/2023/04/75-aws-tools-for-powershell-module-in-github-actions/75-image-1-1.png
+image: /assets/images/2023/04/75-aws-tools-for-powershell-module-in-github-actions/75-image-1.png
 ---
 
 Previously, I wrote a note on [using AWS Tools for PowerShell in Azure Pipelines](/2022/09/18/install-and-use-aws-tools-for-powershell-on-azure-devops-pipelines-yaml/), and in this note, I show how to use that in GitHub Actions. If you are new to AWS Tools for Powershell, I recommend reading about that at [AWS Docs](https://docs.aws.amazon.com/powershell/latest/userguide/pstools-welcome.html).

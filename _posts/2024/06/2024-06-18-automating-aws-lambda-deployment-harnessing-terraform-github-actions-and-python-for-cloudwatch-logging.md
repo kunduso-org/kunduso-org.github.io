@@ -16,7 +16,7 @@ tags:
   - "Python"
   - "serverless"
   - "Terraform"
-image: /assets/images/2024/06/95-automating-aws-lambda-deployment-harnessing-terraform-github-actions-and-python-for-cloudwatch-logging/95-image-0-1.png
+image: /assets/images/2024/06/95-automating-aws-lambda-deployment-harnessing-terraform-github-actions-and-python-for-cloudwatch-logging/95-image-0.png
 ---
 
 Per [AWS-Docs](https://docs.aws.amazon.com/lambda/), AWS Lambda is a serverless computing service provided by Amazon Web Services (AWS) that allows developers to run code without provisioning or managing servers. With Lambda, you can execute code in response to events such as HTTP requests, database changes, or file uploads, scaling automatically with usage. It supports various programming languages and integrates seamlessly with other AWS services, enabling flexible and cost-effective application development.

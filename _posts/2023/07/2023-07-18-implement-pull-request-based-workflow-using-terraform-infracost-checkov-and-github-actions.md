@@ -10,7 +10,7 @@ tags:
   - "GitHub Actions"
   - "Infracost"
   - "Terraform"
-image: /assets/images/2023/07/78-implement-pull-request-based-workflow-using-terraform-infracost-checkov-and-github-actions/78-image-1-1.png
+image: /assets/images/2023/07/78-implement-pull-request-based-workflow-using-terraform-infracost-checkov-and-github-actions/78-image-1.png
 ---
 
 The software development process has continuously evolved over the past several years. The evolution process continued with the wide-scale availability of cloud platforms like AWS and Azure. We realized the practice of infrastructure as code (IAC) when the **development practice of coding** was merged with the **operations practice of creating and managing cloud infrastructure.** Then, with the infrastructure as code mindset, we realized benefits like **versionable, repeatable, and testable processes.** In this note, I explore the nuances of deploying an infrastructure change of operations process using the familiar **pull request-based workflow** of the development process.
@@ -55,7 +55,7 @@ Knowing what infrastructure changes will be deployed by the pipeline in a pull r
 
 ### 3. Scan the code for security vulnerabilities
 
-![78-image-6](/assets/images/2023/07/78-implement-pull-request-based-workflow-using-terraform-infracost-checkov-and-github-actions/78-image-6-1.png){: width="1076" }
+![78-image-6](/assets/images/2023/07/78-implement-pull-request-based-workflow-using-terraform-infracost-checkov-and-github-actions/78-image-6.png){: width="1076" }
 
 Automating the **security code review** of the incoming changes in a pull request ensures that the code is scanned for **security vulnerabilities** before it is merged to the stable version of the code, which is usually the `main` branch. The automated process creates a code review report that informs the **pull request submitter and the reviewer of the code quality in the pull request.** I have a detailed note on integrating **GitHub Actions** with **Checkov** at [automate-terraform-configuration-scan-with-checkov-and-github-actions](/2023/04/12/automate-terraform-configuration-scan-with-checkov-and-github-actions/).
 

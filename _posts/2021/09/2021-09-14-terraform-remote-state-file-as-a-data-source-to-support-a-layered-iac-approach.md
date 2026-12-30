@@ -11,7 +11,7 @@ tags:
   - "Terraform"
   - "Terraform remote state"
   - "Terraform remote state data"
-image: /assets/images/2021/09/50-terraform-remote-state-file-as-a-data-source-to-support-a-layered-iac-approach/48.image-1-3.png
+image: /assets/images/2021/09/50-terraform-remote-state-file-as-a-data-source-to-support-a-layered-iac-approach/50.image-1.png
 ---
 
 A few months back, I came across an interesting concept of deploying infrastructure in a layered fashion, and I wish I had the URL saved to refer to it again. Nevertheless, the gist of the idea was that you could build an application product environment by deploying layer after layer of infrastructure. A layer of infrastructure sits on another layer such that the upper layer depends on the lower layer. For example, the first layer could be - *create-network-infrastructure*. The second layer could be - *create-DNS*, which is followed by the *create-databases* layer and *create-application-host* layer. And finally, the *application*, as the last layer. Of course, there can be many smaller layers in between too, but you get the concept.

@@ -11,7 +11,7 @@ tags:
   - "IaC"
   - "load balancer"
   - "Terraform"
-image: /assets/images/2022/07/65-add-an-application-load-balancer-to-aws-ec2-using-terraform/65.image-1-1.png
+image: /assets/images/2022/07/65-add-an-application-load-balancer-to-aws-ec2-using-terraform/65.image-1.png
 ---
 
 A highly available application has a higher chance of attracting customers because they are assured of consistency in service. **Load balancing** is a cost-effective way to increase an application's availability. In this note, I describe the steps to **add an application load balancer to three Amazon EC2 instances hosted in three public subnets in different availability zones** in a region using Terraform. If you want to create the same infrastructure but host the EC2 instances in three separate **private subnets**, check out this note  -[attach an application load balancer to Amazon EC2 instances in a private subnet.](/2023/07/26/attach-an-application-load-balancer-to-amazon-ec2-instances-in-a-private-subnet/)
@@ -54,7 +54,7 @@ In this step, I attached the `aws_lb_target_group` to the three Amazon EC2 insta
 
 Then I created the load balancer, enabled access logging, and attached a security group and a set of public subnets.
 
-![65.Image-5](/assets/images/2022/07/65-add-an-application-load-balancer-to-aws-ec2-using-terraform/65.image-5-2.png){: width="617" }
+![65.Image-5](/assets/images/2022/07/65-add-an-application-load-balancer-to-aws-ec2-using-terraform/65.image-5.png){: width="617" }
 
 ### Step 5: Create a listener
 

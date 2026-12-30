@@ -7,7 +7,7 @@ tags:
   - "Azure DevOps Library"
   - "Azure DevOps variable group"
   - "azure-pipelines"
-image: /assets/images/2022/03/63-manage-secure-variables-with-azure-devops-library-and-azure-pipelines/63.image-1-1.png
+image: /assets/images/2022/03/63-manage-secure-variables-with-azure-devops-library-and-azure-pipelines/63.image-1.png
 ---
 
 Quite often, I use **secure variables in Azure Pipelines**. However, though I want to use them, I do not intend on sharing the values of the variables in the code or logs due to security. Hence I required a variable store that was secure and, at the same time, easily accessible by Azure Pipelines.

@@ -21,7 +21,7 @@ tags:
   - "serverless"
   - "technology"
   - "Terraform"
-image: /assets/images/2025/12/122-amazon-s3-sns-lambda-event-driven-architecture-with-terraform/image-1-1.png
+image: /assets/images/2025/12/122-amazon-s3-sns-lambda-event-driven-architecture-with-terraform/122-image-0.png
 ---
 
 When development teams need to process thousands of file uploads daily across multiple applications, traditional polling-based monitoring systems create significant operational overhead and cost inefficiencies. Manual file-processing workflows can't scale to meet modern application demands, leading to delayed processing, wasted resources, and potential data loss during peak loads.

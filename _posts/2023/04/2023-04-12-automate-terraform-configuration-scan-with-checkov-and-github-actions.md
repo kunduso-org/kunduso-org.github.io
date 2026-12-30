@@ -13,7 +13,7 @@ tags:
   - "GitHub Actions"
   - "static analysis terraform"
   - "Terraform"
-image: /assets/images/2023/04/73-automate-terraform-configuration-scan-with-checkov-and-github-actions/73-image-1-2.png
+image: /assets/images/2023/04/73-automate-terraform-configuration-scan-with-checkov-and-github-actions/73-image-1.png
 ---
 
 Terraform enables developers to create **cloud resources via a few lines of code.** Hence, these developers must write code that is easy to understand and **follows security best practices.** Moreover, following best practices becomes a habit if there is a system to keep that in check. **Checkov** is a proven static analysis tool that checks for **standard best practices** in your Terraform code.

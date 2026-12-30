@@ -125,7 +125,7 @@ The distribution is the central resource that ties everything together. It defin
 
 The distribution is configured with aliases for both the `root domain` and the `www` subdomain, and uses `index.html` as the default root object, so visitors hitting the base URL get the homepage.
 
-![](/assets/images/2026/02/125-deploy-secure-static-websites-with-amazon-s3-cloudfront-and-route-53-using-terraform/125-image-14-1.png){: width="656" }
+![](/assets/images/2026/02/125-deploy-secure-static-websites-with-amazon-s3-cloudfront-and-route-53-using-terraform/125-image-14.png){: width="656" }
 
 The default cache behavior routes all requests to the website bucket. It redirects HTTP visitors to HTTPS automatically (`viewer_protocol_policy = "redirect-to-https"`), enables compression for faster delivery, and uses the `Managed-CachingOptimized` AWS cache policy. The `Managed-SecurityHeadersPolicy` AWS policy is also attached, which adds security headers like Strict-Transport-Security, X-Content-Type-Options, and X-Frame-Options to all responses.
 
