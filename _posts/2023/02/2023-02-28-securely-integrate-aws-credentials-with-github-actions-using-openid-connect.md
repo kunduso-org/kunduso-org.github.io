@@ -7,7 +7,7 @@ tags:
   - "aws role"
   - "GitHub Actions"
   - "OpenID Connect"
-image: /assets/images/2023/02/71-securely-integrate-aws-credentials-with-github-actions-using-openid-connect/71-image-1-1.png
+image: /assets/images/2023/02/71-securely-integrate-aws-credentials-with-github-actions-using-openid-connect/71-image-1.png
 ---
 
 Recently, I had a request come up where I had to interact with AWS resources from GitHub Actions. In the past, I had done this using Azure Pipelines. I did that by: [(a) storing the credentials (access\_key and secret\_key of the IAM user) as secure variables in the Azure DevOps Library variable group and (b) by allowing Azure Pipelines builder to access the secure variables in the variable group](/2022/03/30/manage-secure-variables-with-azure-devops-library-and-azure-pipelines/).
@@ -51,13 +51,13 @@ You can assign a permission policy if you have specific permissions that you wou
 
 On the next page, name the role and review the trusted entities. Below is a similar screenshot.
 
-![71-image-4](/assets/images/2023/02/71-securely-integrate-aws-credentials-with-github-actions-using-openid-connect/71-image-4-1.png){: width="983" }
+![71-image-4](/assets/images/2023/02/71-securely-integrate-aws-credentials-with-github-actions-using-openid-connect/71-image-4.png){: width="983" }
 
 ### Step 3: Edit the role
 
 After creating the role, I edited the trust relationship based on the advice at [adding-the-identity-provider-to-AWS](https://docs.github.com/en/actions/deployment/security-hardening-your-deployments/configuring-openid-connect-in-amazon-web-services#adding-the-identity-provider-to-aws). After making the change, the trust entity looked like the below image.
 
-![71-image-5](/assets/images/2023/02/71-securely-integrate-aws-credentials-with-github-actions-using-openid-connect/71-image-5-1.png){: width="1036" }
+![71-image-5](/assets/images/2023/02/71-securely-integrate-aws-credentials-with-github-actions-using-openid-connect/71-image-5.png){: width="1036" }
 
 As you can see, I updated the trusted entity with my GitHub repository name, and the wildcard represents any branch in that repository. The trust policy editor might complain because of the wildcard. I ignored that because I wanted the GitHub action step to work for all branches.
 

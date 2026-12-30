@@ -10,7 +10,7 @@ tags:
   - "Amazon ElastiCache for Redis"
   - "Python"
   - "Terraform"
-image: /assets/images/2023/12/87-connect-to-an-amazon-elasticache-cluster-from-an-amazon-ec2-instance-using-python/87-image-0-1.png
+image: /assets/images/2023/12/87-connect-to-an-amazon-elasticache-cluster-from-an-amazon-ec2-instance-using-python/87-image-0.png
 ---
 
 This note continues my previous note on Amazon ElastiCache for Redis. In my earlier note, I demonstrated how to [create an Amazon ElastiCache for the Redis cluster using Terraform](/2023/10/21/create-an-amazon-elasticache-for-redis-cluster-using-terraform/) and automate the process using GitHub Actions. In this note, I explain how to connect to the ElastiCache cluster using Python from an Amazon EC2 instance. I have a link to my GitHub repository with the Terraform and Python code.

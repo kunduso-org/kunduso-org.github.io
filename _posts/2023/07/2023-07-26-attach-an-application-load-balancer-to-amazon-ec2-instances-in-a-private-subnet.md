@@ -15,7 +15,7 @@ tags:
   - "Infracost"
   - "load balancer"
   - "Terraform"
-image: /assets/images/2023/07/79-attach-an-application-load-balancer-to-amazon-ec2-instances-in-a-private-subnet/79-image-1-2.png
+image: /assets/images/2023/07/79-attach-an-application-load-balancer-to-amazon-ec2-instances-in-a-private-subnet/79-image-1.png
 ---
 
 In this note, I create a highly available environment using Amazon EC2 instances spread over multiple availability zones attached to an application load balancer. I also have a link to my GitHub repository with the code.
@@ -60,7 +60,7 @@ Please note that if the EC2 instances do not need to communicate with the intern
 
 I created three EC2 instances in three subnets spread across three availability zones.
 
-![79-image-6](/assets/images/2023/07/79-attach-an-application-load-balancer-to-amazon-ec2-instances-in-a-private-subnet/79-image-6-1.png){: width="656" }
+![79-image-6](/assets/images/2023/07/79-attach-an-application-load-balancer-to-amazon-ec2-instances-in-a-private-subnet/79-image-6.png){: width="656" }
 
 I also created two separate security groups, one for the application load balancer with ingress and egress for all IP addresses and the other for the EC2 instances with ingress from the load balancer security group only and egress to all IP addresses. This approach tightens up the security of the EC2 instances.
 
@@ -70,7 +70,7 @@ Per [AWS-Docs](https://docs.aws.amazon.com/elasticloadbalancing/latest/applicati
 
 Following the steps outlined at [enable-access-logging](https://docs.aws.amazon.com/elasticloadbalancing/latest/application/enable-access-logging.html), I created the S3 bucket, enabled server-side encryption, and attached a permissions policy. Amazon S3-managed keys (SSE-S3) are the only server-side encryption option supported.
 
-![79-image-8](/assets/images/2023/07/79-attach-an-application-load-balancer-to-amazon-ec2-instances-in-a-private-subnet/79-image-8-1.png){: width="647" }
+![79-image-8](/assets/images/2023/07/79-attach-an-application-load-balancer-to-amazon-ec2-instances-in-a-private-subnet/79-image-8.png){: width="647" }
 
 Please pay special attention to the policy since it depends on the region where the resources are created.
 
@@ -78,7 +78,7 @@ Please pay special attention to the policy since it depends on the region where 
 
 Finally, I created a target group and attached the three EC2 instances to the target group.
 
-![79-image-7](/assets/images/2023/07/79-attach-an-application-load-balancer-to-amazon-ec2-instances-in-a-private-subnet/79-image-7-1.png){: width="584" }
+![79-image-7](/assets/images/2023/07/79-attach-an-application-load-balancer-to-amazon-ec2-instances-in-a-private-subnet/79-image-7.png){: width="584" }
 
 I followed that by creating an application load balancer in the public subnets in the VPC and a listener with a default action of forwarding the request to the target group.
 

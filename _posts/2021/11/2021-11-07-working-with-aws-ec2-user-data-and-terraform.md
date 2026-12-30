@@ -8,7 +8,7 @@ tags:
   - "Amazon EC2"
   - "aws userdata"
   - "Terraform"
-image: /assets/images/2021/11/54-working-with-aws-ec2-user-data-and-terraform/54-image-1-1.png
+image: /assets/images/2021/11/54-working-with-aws-ec2-user-data-and-terraform/54-image-1.png
 ---
 
 User data is a feature that allows customization of Amazon Elastic Compute Cloud (virtual machine) when it is created and (if desired) with each restart after being provisioned.  

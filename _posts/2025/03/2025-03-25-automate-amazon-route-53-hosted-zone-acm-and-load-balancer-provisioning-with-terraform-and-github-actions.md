@@ -79,7 +79,7 @@ This step creates the necessary CNAME records in the Route 53 hosted zone using 
 
 Until this step, the ACM certificate is still in the "Pending validation" status.
 
-![112-image-4](/assets/images/2025/03/112-automate-amazon-route-53-hosted-zone-acm-and-load-balancer-provisioning-with-terraform-and-github-actions/112-image-4-1.png){: width="1244" }
+![112-image-4](/assets/images/2025/03/112-automate-amazon-route-53-hosted-zone-acm-and-load-balancer-provisioning-with-terraform-and-github-actions/112-image-4.png){: width="1244" }
 
 ### Step 4: Validate the ACM Certificate
 

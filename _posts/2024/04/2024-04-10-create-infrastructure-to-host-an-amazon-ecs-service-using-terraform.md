@@ -16,7 +16,7 @@ tags:
   - "AWS KMS key"
   - "GitHub Actions"
   - "Terraform"
-image: /assets/images/2024/04/90-create-infrastructure-to-host-an-amazon-ecs-service-using-terraform/90-image-1-2.png
+image: /assets/images/2024/04/90-create-infrastructure-to-host-an-amazon-ecs-service-using-terraform/90-image-1.png
 ---
 
 This is the first part of an umbrella note in which I describe how to create and deploy an Amazon ECS service using Terraform and GitHub Actions.
@@ -51,7 +51,7 @@ The log group stores messages from the Amazon ECS service. These messages are lo
 
 The network components include the Amazon VPC, public and private subnets, route tables, routes, and internet gateway. These resources are standard; however, I set two VPC properties to true. You can read them at [AWS-Docs: Setting Up DNS in Your VPC](https://docs.aws.amazon.com/glue/latest/dg/set-up-vpc-dns.html).
 
-![90-image-4](/assets/images/2024/04/90-create-infrastructure-to-host-an-amazon-ecs-service-using-terraform/90-image-4-1.png){: width="574" }
+![90-image-4](/assets/images/2024/04/90-create-infrastructure-to-host-an-amazon-ecs-service-using-terraform/90-image-4.png){: width="574" }
 
 If interested, you can read more about Amazon VPC, subnets, route tables, route table associations, internet gateway, and routes in a route table at  -[create Amazon EC2 using Terraform](/2021/11/01/create-aws-ec2-using-terraform/).
 
@@ -85,7 +85,7 @@ An Amazon ECS cluster is a logical grouping of tasks or services to be created b
 
 I created an Amazon ECS service with a couple of tasks that served a static page and placed a load balancer in front to toggle traffic between the two tasks. Hence, I required a load balancer, target group, and listener.
 
-![90-image-7](/assets/images/2024/04/90-create-infrastructure-to-host-an-amazon-ecs-service-using-terraform/90-image-7-1.png){: width="817" }
+![90-image-7](/assets/images/2024/04/90-create-infrastructure-to-host-an-amazon-ecs-service-using-terraform/90-image-7.png){: width="817" }
 
 For a detailed explanation of the load balancer, target group, and listener, refer to my previous note  -[add an application load balancer to Amazon EC2 using Terraform](/2022/07/30/add-an-application-load-balancer-to-aws-ec2-using-terraform/).
 

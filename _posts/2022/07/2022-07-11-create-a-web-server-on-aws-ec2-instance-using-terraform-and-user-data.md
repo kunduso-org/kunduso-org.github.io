@@ -9,7 +9,7 @@ tags:
   - "Amazon EC2 userdata"
   - "Terraform"
   - "web server"
-image: /assets/images/2022/07/64-create-a-web-server-on-aws-ec2-instance-using-terraform-and-user-data/64.image-1-2.png
+image: /assets/images/2022/07/64-create-a-web-server-on-aws-ec2-instance-using-terraform-and-user-data/64.image-1.png
 ---
 
 In this note, I detail all the steps required to **create a bare-bone web server on Amazon EC2**. I discuss creating the Amazon Virtual Private Cloud, subnets, internet gateway, security group, and Amazon EC2 instances to finally automate the process via Terraform and user data.
@@ -36,19 +36,19 @@ I created a pretty small VPC since this was a proof of concept. Notably, I set t
 
 ### Step 2: Create a security group
 
-![64.Image-3](/assets/images/2022/07/64-create-a-web-server-on-aws-ec2-instance-using-terraform-and-user-data/64.image-3-1.png){: width="466" }
+![64.Image-3](/assets/images/2022/07/64-create-a-web-server-on-aws-ec2-instance-using-terraform-and-user-data/64.image-3.png){: width="466" }
 
 Since this was a proof of concept and I did not require HTTPS traffic, I did not bother creating more than necessary.
 
 ### Step 3: Create the user data file
 
-![64.Image-4](/assets/images/2022/07/64-create-a-web-server-on-aws-ec2-instance-using-terraform-and-user-data/64.image-4-1.png){: width="1017" }
+![64.Image-4](/assets/images/2022/07/64-create-a-web-server-on-aws-ec2-instance-using-terraform-and-user-data/64.image-4.png){: width="1017" }
 
 User data is a feature that allows customization of Amazon EC2 (virtual machine) when provisioned and (if desired) with each restart. I was required to install the `httpd service` and update the `index.html` page in this use case. I have a detailed note on user data at [working-with-amazon-ec2-user-data-and-terraform](/2021/11/07/working-with-aws-ec2-user-data-and-terraform/). 
 
 ### Step 4: Create an Amazon EC2 instance with a user data file
 
-![64.Image-5](/assets/images/2022/07/64-create-a-web-server-on-aws-ec2-instance-using-terraform-and-user-data/64.image-5-2.png){: width="661" }
+![64.Image-5](/assets/images/2022/07/64-create-a-web-server-on-aws-ec2-instance-using-terraform-and-user-data/64.image-5.png){: width="661" }
 
 This is the last step, where I provisioned three Amazon EC2 instances using the infrastructure bits discussed earlier. An interesting observation is that since I required the **instances accessible from outside the VPC, I had to associate them with a public IP address.**
 

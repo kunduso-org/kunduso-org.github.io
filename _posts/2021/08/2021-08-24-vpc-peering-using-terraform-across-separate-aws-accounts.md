@@ -8,7 +8,7 @@ tags:
   - "aws vpc"
   - "Terraform"
   - "vpc peering"
-image: /assets/images/2021/08/48-vpc-peering-using-terraform-across-separate-aws-accounts/48.image-1-3.png
+image: /assets/images/2021/08/48-vpc-peering-using-terraform-across-separate-aws-accounts/48.image-1.png
 ---
 
 A few weeks ago, I created a **peering relationship between two Amazon VPCs that belonged to separate AWS accounts using Terraform**. This note captures my learning from that exercise. But before I do so, let me briefly give an overview of VPC peering and then walk through the process of creating one.

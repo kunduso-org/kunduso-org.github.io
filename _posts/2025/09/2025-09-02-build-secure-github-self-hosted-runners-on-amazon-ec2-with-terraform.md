@@ -33,7 +33,7 @@ This solution adheres to several security best practices. If you are interested 
 
 This solution deploys GitHub self-hosted runners using an Auto Scaling Group of Amazon EC2 instances within a secure, multi-AZ VPC architecture. The infrastructure spans two availability zones, with public and private subnets. Runners operate in private subnets, which have outbound internet access through NAT gateways for enhanced security.  
 
-![](/assets/images/2025/09/118-build-secure-github-self-hosted-runners-on-amazon-ec2-with-terraform/118-image-1-1.png){: width="656" }  
+![](/assets/images/2025/09/118-build-secure-github-self-hosted-runners-on-amazon-ec2-with-terraform/118-image-1.png){: width="656" }  
 
 **Key components** include encrypted EFS storage for persistent workspace data, customer-managed KMS keys for comprehensive encryption, and AWS Secrets Manager for secure GitHub App credential storage. CloudWatch log groups provide structured logging throughout the runner lifecycle, capturing registration, execution, and operational events for monitoring and troubleshooting.
 
@@ -101,7 +101,7 @@ Since this request was for a self-hosted GitHub runner, it was installed for all
 
 In the URL `https://github.com/organizations/kunduso-org/settings/installations/12345678`, the number `12345678` is the Installation ID. On the same page, click on the **“App settings”** button. That will display the App ID. Please note that too. These are sensitive, so please do not share them.
 
-![](/assets/images/2025/09/118-build-secure-github-self-hosted-runners-on-amazon-ec2-with-terraform/118-image-8-1.png){: width="656" }
+![](/assets/images/2025/09/118-build-secure-github-self-hosted-runners-on-amazon-ec2-with-terraform/118-image-8.png){: width="656" }
 
 The last information is the private key. To get that:  
 

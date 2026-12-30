@@ -13,7 +13,7 @@ tags:
   - "GitHub Actions"
   - "OpenID Connect"
   - "Terraform"
-image: /assets/images/2023/03/72-ci-cd-with-terraform-and-github-actions-to-deploy-to-aws/72-image-1-1.png
+image: /assets/images/2023/03/72-ci-cd-with-terraform-and-github-actions-to-deploy-to-aws/72-image-1.png
 ---
 
 GitHub Actions is a CI/CD tool that can automate the provisioning of AWS resources using Terraform. Previously, I wrote a detailed post explaining the concepts associated with using Terraform to create an application load balancer that you can read here -[add an application load balancer to Amazon EC2 using Terraform](/2022/07/30/add-an-application-load-balancer-to-aws-ec2-using-terraform/). In this note, I further automate the provisioning of all the AWS resources using **Terraform and GitHub Actions**.

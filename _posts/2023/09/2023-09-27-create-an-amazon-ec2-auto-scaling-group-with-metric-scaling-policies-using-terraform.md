@@ -9,7 +9,7 @@ tags:
   - "Amazon EC2 Auto Scaling Group"
   - "scaling policies"
   - "Terraform"
-image: /assets/images/2023/09/83-create-an-amazon-ec2-auto-scaling-group-with-metric-scaling-policies-using-terraform/82-image-0.png
+image: /assets/images/2023/09/83-create-an-amazon-ec2-auto-scaling-group-with-metric-scaling-policies-using-terraform/83-image-0.png
 ---
 
 This note continues to explore the auto-scaling concept I discussed in my note  [-create an ASG and load balancer with Terraform](/2023/09/12/create-amazon-ec2-auto-scaling-group-and-load-balancer-using-terraform-and-github-actions/), so please read that note before this one.

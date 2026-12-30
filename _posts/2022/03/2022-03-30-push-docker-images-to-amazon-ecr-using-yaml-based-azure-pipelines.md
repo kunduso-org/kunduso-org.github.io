@@ -111,6 +111,6 @@ I provided code snippets to explain the process and underlying concept throughou
 
 Last but not least, here is the docker image in my Amazon ECR app-one repository.
 
-![62.Image-8](/assets/images/2022/03/62-push-docker-images-to-amazon-ecr-using-yaml-based-azure-pipelines/62.image-8-1.png){: width="894" }
+![62.Image-8](/assets/images/2022/03/62-push-docker-images-to-amazon-ecr-using-yaml-based-azure-pipelines/62.image-8.png){: width="894" }
 
 I hope this note helped you understand how to build and push a docker image into Amazon ECR and how to do the same using a secure process with Azure pipelines. If you have any questions or suggestions, please reach out to me using the [Contact page](https://skundunotes.com/contact/).

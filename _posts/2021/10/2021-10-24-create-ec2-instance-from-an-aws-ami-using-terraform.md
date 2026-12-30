@@ -5,7 +5,7 @@ categories:
   - "AWS"
   - "Terraform"
 tags: []
-image: /assets/images/2021/10/52-create-ec2-instance-from-an-aws-ami-using-terraform/52.image-1-1.png
+image: /assets/images/2021/10/52-create-ec2-instance-from-an-aws-ami-using-terraform/52.image-1.png
 ---
 
 A few weeks ago, I worked on a use case to create an Amazon EC2 instance from an Amazon Machine Image using Terraform. I had worked on that concept without automation, and my approach was to (i) identify an AMI and (ii) create an instance out of that AMI. I'll cover the network bits to host the VM in a separate note.

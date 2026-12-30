@@ -9,7 +9,7 @@ tags:
   - "Session Manager"
   - "Terraform"
   - "VPC Endpoint"
-image: /assets/images/2023/12/88-create-an-amazon-ec2-instance-using-terraform-with-session-manager-access-using-vpc-endpoint/88-image-0-1.png
+image: /assets/images/2023/12/88-create-an-amazon-ec2-instance-using-terraform-with-session-manager-access-using-vpc-endpoint/88-image-0.png
 ---
 
 As a reader of this note, I believe you are familiar with Session Manager. Per [AWS-Docs](https://docs.aws.amazon.com/AWSEC2/latest/UserGuide/session-manager-to-linux.html), **Session Manager** is a fully managed AWS Systems Manager capability that lets you manage your Amazon EC2 instances through an interactive one-click browser-based shell or through the AWS CLI.
@@ -52,7 +52,7 @@ Using the code above, Terraform created a security group for the VPC endpoints w
 
 Finally, I created three endpoints: one for `ssm`, `ec2messages`, and `ssmmessages`, each, and attached them to the correct security group and subnet.
 
-![88-image-4](/assets/images/2023/12/88-create-an-amazon-ec2-instance-using-terraform-with-session-manager-access-using-vpc-endpoint/88-image-4-1.png){: width="488" }
+![88-image-4](/assets/images/2023/12/88-create-an-amazon-ec2-instance-using-terraform-with-session-manager-access-using-vpc-endpoint/88-image-4.png){: width="488" }
 
 Please note that I referred to the AWS subnet as private since there’s no route to the internet.
 

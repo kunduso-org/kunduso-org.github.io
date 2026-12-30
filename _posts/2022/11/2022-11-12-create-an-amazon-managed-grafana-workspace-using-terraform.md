@@ -8,7 +8,7 @@ tags:
   - "Amazon Managed Grafana"
   - "AWS"
   - "Terraform"
-image: /assets/images/2022/11/67-create-an-amazon-managed-grafana-workspace-using-terraform/67-image-1-2.png
+image: /assets/images/2022/11/67-create-an-amazon-managed-grafana-workspace-using-terraform/67-image-1.png
 ---
 
 In this note, I describe the steps to provision a new Amazon Managed Grafana workspace using the AWS Terraform provider.

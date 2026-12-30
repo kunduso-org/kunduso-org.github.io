@@ -14,7 +14,7 @@ tags:
   - "devops"
   - "IaC"
   - "Terraform"
-image: /assets/images/2024/07/97-install-and-configure-cloudwatch-logs-agent-on-amazon-ec2-instance-for-windows-using-user-data/97-image-0-1.png
+image: /assets/images/2024/07/97-install-and-configure-cloudwatch-logs-agent-on-amazon-ec2-instance-for-windows-using-user-data/97-image-0.png
 ---
 
 **Amazon CloudWatch** is a monitoring and observability service that Amazon Web Services (AWS) provides. It monitors log files, collects and tracks metrics, sets alarms, and triggers actions to help AWS users ensure the health and performance of their applications and infrastructure resources. CloudWatch integrates with various AWS services, such as Amazon EC2, to provide comprehensive monitoring and observability. It collects logs from Amazon EC2 instances through the CloudWatch Logs agent installed on the EC2 instance. This agent continuously monitors log files and streams them securely to CloudWatch Logs in near real-time.

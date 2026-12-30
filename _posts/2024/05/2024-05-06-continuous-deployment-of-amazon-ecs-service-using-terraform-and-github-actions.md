@@ -13,7 +13,7 @@ tags:
   - "Fargate Task"
   - "GitHub Actions"
   - "Terraform"
-image: /assets/images/2024/05/92-continuous-deployment-of-amazon-ecs-service-using-terraform-and-github-actions/92-image-0-2.png
+image: /assets/images/2024/05/92-continuous-deployment-of-amazon-ecs-service-using-terraform-and-github-actions/92-image-0.png
 ---
 
 This note demonstrates how to host a Docker image as a container in **Amazon Elastic Container Service** (Amazon ECS). Per [AWS Docs](https://docs.aws.amazon.com/AmazonECS/latest/developerguide/Welcome.html), Amazon ECS is a fully managed container orchestration service that helps you easily deploy, manage, and scale containerized applications.

@@ -7,7 +7,7 @@ categories:
 tags:
   - "azure service principal"
   - "Terraform"
-image: /assets/images/2020/11/authenticating-terraform-to-azure-using-service-principal/azure-terraform-image-1-2.png
+image: /assets/images/2020/11/authenticating-terraform-to-azure-using-service-principal/azure-terraform-image-1.png
 ---
 
 Continuing on my journey to learn Terraform, I wanted to explore the idea of authenticating Terraform to Azure. Terraform, as we know, is an infrastructure automation tool, and this authentication technique allows us to create/manage resources on the Azure cloud platform. I came across two insightful articles on Azure Service Principals that helped me understand the how's and what's of the service principal. Here are the links to those -[Ned Belavance's Demystifying Azure AD Service Principals](https://nedinthecloud.com/2019/07/16/demystifying-azure-ad-service-principals/) and [Microsoft Docs](https://docs.microsoft.com/en-us/cli/azure/create-an-azure-service-principal-azure-cli)

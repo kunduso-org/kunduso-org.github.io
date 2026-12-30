@@ -25,7 +25,7 @@ Amazon has a managed policy that enables access to an EC2 instance from the AWS 
 
 (a) create a `aws_iam_role` Terraform resource with an `assume_role_policy` for the `ec2.amazonaws.com` principal,
 
-![81-image-2](/assets/images/2023/08/81-provision-an-amazon-ec2-instance-with-session-manager-access-using-terraform/81-image-2-1.png){: width="561" }
+![81-image-2](/assets/images/2023/08/81-provision-an-amazon-ec2-instance-with-session-manager-access-using-terraform/81-image-2.png){: width="561" }
 
 (b) Attach the `AmazonSSMManagedInstanceCore` managed policy to the role,
 
@@ -33,11 +33,11 @@ Amazon has a managed policy that enables access to an EC2 instance from the AWS 
 
 (c) create the `aws_iam_instance_profile` role from the `aws_iam_role`,
 
-![81-image-4](/assets/images/2023/08/81-provision-an-amazon-ec2-instance-with-session-manager-access-using-terraform/81-image-4-1.png){: width="629" }
+![81-image-4](/assets/images/2023/08/81-provision-an-amazon-ec2-instance-with-session-manager-access-using-terraform/81-image-4.png){: width="629" }
 
 and finally, (d) attach the `iam_instance_profile` to the EC2 instance.
 
-![81-image-5](/assets/images/2023/08/81-provision-an-amazon-ec2-instance-with-session-manager-access-using-terraform/81-image-5-1.png){: width="599" }
+![81-image-5](/assets/images/2023/08/81-provision-an-amazon-ec2-instance-with-session-manager-access-using-terraform/81-image-5.png){: width="599" }
 
 If you want the Terraform code sample, look at my [GitHub repository: ec2-userdata-terraform](https://github.com/kunduso/ec2-userdata-terraform/tree/add-iam-role-for-session-manager).
 
