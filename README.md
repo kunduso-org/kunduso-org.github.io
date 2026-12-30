@@ -3,7 +3,7 @@
 [![Build and Deploy to GitHub Pages](https://github.com/kunduso-org/kunduso-org.github.io/actions/workflows/pages.yml/badge.svg)](https://github.com/kunduso-org/kunduso-org.github.io/actions/workflows/pages.yml)
 [![GitHub Pages](https://img.shields.io/badge/GitHub%20Pages-Live-brightgreen)](https://kunduso-org.github.io)
 [![License: Unlicense](https://img.shields.io/badge/License-Unlicense-blue.svg)](#license)
-[![Jekyll](https://img.shields.io/badge/Jekyll-4.2.0-red)](https://jekyllrb.com/)
+[![Jekyll](https://img.shields.io/badge/Jekyll-4.2.2-red)](https://jekyllrb.com/)
 
 > **A comprehensive technical blog featuring 100+ practical articles on DevOps, cloud technologies, and infrastructure as code. Written by HashiCorp Ambassador Sourav Kundu.**
 
@@ -14,7 +14,7 @@
 ## 📑 Table of Contents
 
 - [🎯 What You'll Find Here](#-what-youll-find-here)
-- [👨‍💻 About the Author](#-about-the-author)
+- [👤 About the Author](#-about-the-author)
 - [🎯 Content Categories](#-content-categories)
 - [💡 Why This Blog?](#-why-this-blog)
 - [🚀 Getting Started](#-getting-started)
@@ -22,7 +22,7 @@
 - [🏗️ Project Structure](#-project-structure)
 - [🤝 Connect & Follow](#-connect--follow)
 - [🤝 Contributing](#-contributing)
-- [🛠️ Technology Stack](#️-technology-stack)
+- [🧰 Technology Stack](#-technology-stack)
 - [📄 License](#-license)
 - [📈 Project Health](#-project-health)
 
@@ -37,9 +37,9 @@ This blog bridges the gap between basic tutorials and comprehensive courses, off
 - **🔄 Azure DevOps** - CI/CD pipelines and workflow automation
 - **⚡ GitHub Actions** - Automation and continuous integration
 - **🐳 Docker** - Containerization and deployment strategies
-- **🛠️ PowerShell** - Automation scripting and cloud management
+- **🧰 PowerShell** - Automation scripting and cloud management
 
-## 👨‍💻 About the Author
+## 👤 About the Author
 
 <img src="assets/images/profile.png" alt="Sourav Kundu - HashiCorp Ambassador and DevOps Expert" width="200" align="right" style="border-radius: 50%;">
 
@@ -102,7 +102,7 @@ This blog bridges the gap between basic tutorials and comprehensive courses, off
 | **🔄 Azure DevOps** | CI/CD pipelines and workflow automation | Build pipelines, release management, work items |
 | **⚡ GitHub Actions** | Automation and continuous integration | Workflows, secrets management, deployment automation |
 | **🐳 Docker** | Containerization and deployment strategies | Image building, registry management, orchestration |
-| **🛠️ PowerShell** | Automation scripting and cloud management | Azure CLI, AWS CLI, automation scripts |
+| **🧰 PowerShell** | Automation scripting and cloud management | Azure CLI, AWS CLI, automation scripts |
 
 ## 💡 Why This Blog?
 
@@ -286,7 +286,7 @@ Main Jekyll configuration containing:
 
 #### `Gemfile`
 Ruby dependencies including:
-- **Jekyll 4.2.0** - Static site generator
+- **Jekyll 4.2.2** - Static site generator
 - **jekyll-feed** - RSS feed generation
 - **jekyll-sitemap** - XML sitemap creation
 - **jekyll-seo-tag** - SEO optimization
@@ -383,13 +383,13 @@ We welcome contributions to improve the blog, fix issues, or suggest new content
 - **Performance**: Optimize images and minimize external dependencies
 - **Accessibility**: Use semantic HTML and proper alt text for images
 
-## 🛠️ Technology Stack
+## 🧰 Technology Stack
 
 ### Core Technologies
 
 | Technology | Version | Purpose |
 |------------|---------|---------|
-| **Jekyll** | 4.2.0 | Static site generator |
+| **Jekyll** | 4.2.2 | Static site generator |
 | **Ruby** | 2.7+ | Programming language for Jekyll |
 | **GitHub Pages** | Latest | Hosting platform |
 | **GitHub Actions** | Latest | CI/CD automation |
