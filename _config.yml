@@ -1,6 +1,6 @@
 title: Skundu Notes
 description: Cloud, DevOps, and Technology Blog - AWS, Terraform, Azure DevOps, GitHub Actions, Docker, and Infrastructure as Code
-url: "https://kunduso-org.github.io"
+url: "https://skundunotes.com"
 baseurl: ""
 
 author:
@@ -48,3 +48,5 @@ exclude:
   - .bundle/
   - wordpress-export.xml
   - _drafts-source/
+  - README.md
+  - LICENSE
